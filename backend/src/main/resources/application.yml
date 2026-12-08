@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gym-backend
+  datasource:
+    # Por defecto: H2 en memoria (arranca sin instalar nada). Para MySQL usa el perfil "mysql".
+    url: jdbc:h2:mem:gymdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+gym:
+  # Carga datos de ejemplo al arrancar si la base de datos está vacía
+  seed: true
