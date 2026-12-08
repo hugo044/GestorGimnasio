@@ -1,9 +1,19 @@
 # GymManager
 
+[![CI](https://github.com/hugo044/gym-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo044/gym-manager/actions/workflows/ci.yml)
+![Java 21](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4-6db33f)
+![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+
 Aplicación de gestión de un gimnasio, pensada como proyecto intermodular de **DAM** (Desarrollo de Aplicaciones Multiplataforma) con un stack Java moderno:
 
 - **`backend/`** – API REST con **Spring Boot 3**, Spring Data JPA, Bean Validation y documentación OpenAPI (Swagger UI). Base de datos H2 en memoria por defecto y MySQL mediante perfil.
 - **`client/`** – Cliente de escritorio **JavaFX 21** que consume la API con `java.net.http.HttpClient` y Jackson.
+
+| Socios | Clases | Reservas |
+|---|---|---|
+| ![Socios](docs/screenshots/members.png) | ![Clases](docs/screenshots/classes.png) | ![Reservas](docs/screenshots/bookings.png) |
 
 ```
 ┌──────────────────┐   HTTP / JSON   ┌────────────────────────┐   JPA   ┌────────────┐
@@ -114,9 +124,25 @@ gym-manager/
 - `BookingServiceTest`: reglas de negocio de las reservas (duplicados, aforo, socio de baja, cancelación).
 - `ApiIntegrationTest`: pruebas de la API completa con MockMvc (códigos 201/400/404/409 y flujo de reserva).
 
+## Regenerar las capturas del README
+
+Con la API arrancada y con datos, la herramienta `client/src/test/.../ScreenshotTool` captura las tres pestañas del cliente:
+
+```bash
+mvn -q package -DskipTests test-compile dependency:build-classpath -Dmdep.outputFile=target/cp.txt -pl client -am
+java -cp "client/target/classes:client/target/test-classes:$(cat target/cp.txt)" \
+  com.gymmanager.client.tools.ScreenshotTool http://localhost:8080 docs/screenshots
+```
+
+(En Windows el separador del classpath es `;` en lugar de `:`.)
+
 ## Posibles mejoras
 
 - Autenticación con Spring Security y roles (recepción / monitor).
 - Migraciones con Flyway en lugar de `ddl-auto: update`.
 - Empaquetado del cliente con `jpackage`.
 - Docker Compose con la API y MySQL.
+
+## Licencia
+
+[MIT](LICENSE)
