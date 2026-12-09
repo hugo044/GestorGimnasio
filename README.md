@@ -1,6 +1,6 @@
-# GymManager
+# GestorGimnasio
 
-[![CI](https://github.com/hugo044/gym-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo044/gym-manager/actions/workflows/ci.yml)
+[![CI](https://github.com/hugo044/GestorGimnasio/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo044/GestorGimnasio/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot 3.4](https://img.shields.io/badge/Spring%20Boot-3.4-6db33f)
 ![JavaFX 21](https://img.shields.io/badge/JavaFX-21-blue)
@@ -100,7 +100,7 @@ curl -X POST http://localhost:8080/api/bookings \
 ## Estructura
 
 ```
-gym-manager/
+GestorGimnasio/
 ├── pom.xml                      # agregador Maven
 ├── backend/
 │   └── src/main/java/com/gymmanager/
